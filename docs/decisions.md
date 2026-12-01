@@ -143,6 +143,7 @@
 - The pins age: a digest never changes, so fixes do not arrive by themselves. From M6, CI scans on a schedule and Dependabot proposes new digests.
 - Ollama's image is pinned but not scanned or gated here: it is not ours to rebuild.
 - First run (2026-11-16): all four images failed on the same two High findings in `zlib1g` `1:1.3.dfsg+really1.3.1-1+b1`, from the base image, fixed in Debian's security update `…-1+deb13u1`; nothing in our own layers was flagged. The base had not been rebuilt with it, so the runtime stage installs `zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1`. Remove that line when `scripts/pin_images.py` moves the base to a digest whose `dpkg-query -W zlib1g` already shows `+deb13u1` or later (check on every re-pin).
+- Second time (2026-12-02, secure-ai-platform M7 PR): all four images failed on one High finding in `libzstd1` `1.5.7+dfsg-1` (CVE-2026-124851), fixed in `1.5.7+dfsg-1+deb13u1`; the runtime stage installs that version too, under the same rule: drop it when a re-pinned base shows `dpkg-query -W libzstd1` at `+deb13u1` or later.
 - Results: `docs/evidence/m4-trivy-*.txt`; image ids: `docs/evidence/m4-images.md`.
 
 ## D23 — Registry: GitHub Container Registry for what CI builds; Azure Container Registry only as the cluster's copy
@@ -401,3 +402,7 @@
 - The repository's own code is MIT (`LICENSE`). It contains no GPL source: Piper and PyAV are dependencies, installed at build time, never committed.
 - The `stt` and `tts` images are not published: they redistribute GPL software (Piper in `tts`; PyAV's bundled x264/x265 in `stt`, D23), and the project does not need public images. Deploys keep pushing CI's tested bytes to the stack's private ACR (D38).
 - MIT is GPL-compatible, so publishing them later stays possible: add the notices and a source offer, then move `stt tts` into `PUBLISH` in `ci.yml` and drop the push loop in `aks-deploy.sh`.
+
+## D62 — The gateway's service account can be a platform's (secure-ai-platform M7; updates D45)
+- `azureOpenAI.serviceAccount` (`create: true`, `name: gateway` by default): this repo's AKS stack is unchanged, the chart makes `gateway` and its Terraform federates `system:serviceaccount:voice:gateway`. A platform that makes and annotates its tenants' accounts itself sets `create: false` and its own name: secure-ai-platform (its D41, D47) federates `system:serviceaccount:voice:voice` and refuses a ServiceAccount in a tenant's release.
+- CI's policy step renders that case too (`create=false`, `name=voice`: no ServiceAccount, the gateway runs as `voice`); `test_infra_contract.py` keeps the chart's default equal to the Terraform's account, and `chart_must_fail.py`'s `identity-on-another-account` follows the templated name.

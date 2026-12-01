@@ -4,7 +4,7 @@ Generated from the headings of [decisions.md](decisions.md) by `scripts/decision
 hand. `tests/unit/test_decisions.py` fails when this file and the headings disagree, or when a number is
 missing or used twice.
 
-61 decisions (D1–D61): 7 updated by a later one, 4 with a status of
+62 decisions (D1–D62): 7 updated by a later one, 4 with a status of
 their own (open questions, workarounds); the rest accepted as written.
 
 | # | Decision | Status |
@@ -70,3 +70,4 @@ their own (open questions, workarounds); the rest accepted as written.
 | [D59](decisions.md#d59--azure-ai-speech-as-an-optional-backend-of-the-gateway-keyless-m9) | Azure AI Speech as an optional backend of the gateway, keyless (M9) | optional: built for the comparison evening (M9 Part C); M9 closes without it |
 | [D60](decisions.md#d60--azure-ai-speech-against-faster-whisper-and-piper-on-aks-measured-m9) | Azure AI Speech against faster-whisper and Piper on AKS, measured (M9) | accepted |
 | [D61](decisions.md#d61--licence-the-code-is-mit-the-stt-and-tts-images-stay-unpublished-updates-d23) | Licence: the code is MIT; the stt and tts images stay unpublished | accepted; updates D23 |
+| [D62](decisions.md#d62--the-gateways-service-account-can-be-a-platforms-secure-ai-platform-m7-updates-d45) | The gateway's service account can be a platform's (secure-ai-platform M7; updates D45) | accepted |
