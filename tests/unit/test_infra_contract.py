@@ -52,8 +52,11 @@ def test_federated_credential_names_the_charts_service_account():
     assert tf_default("namespace") == namespace
     gateway = (CHART / "templates" / "gateway.yaml").read_text(encoding="utf-8")
     account = tf_default("gateway_service_account")
-    assert f"serviceAccountName: {account}\n" in gateway
-    assert f"kind: ServiceAccount\nmetadata:\n  name: {account}\n" in gateway
+    values = yaml_file(CHART / "values.yaml")["azureOpenAI"]["serviceAccount"]
+    assert values == {"create": True, "name": account}  # this repo's stack; a platform may bring its own (D62)
+    assert "serviceAccountName: {{ required " in gateway and "$azure.serviceAccount.name }}\n" in gateway
+    assert "kind: ServiceAccount\nmetadata:\n  name: {{ $azure.serviceAccount.name }}\n" in gateway
+    assert "{{- if and $azure.enabled $azure.serviceAccount.create }}" in gateway
     main = (STACK / "main.tf").read_text(encoding="utf-8")
     assert 'subject                   = "system:serviceaccount:${var.namespace}:${var.gateway_service_account}"' in main
 

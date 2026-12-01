@@ -229,7 +229,7 @@ MUTATIONS = [
     Mutation(
         "identity-on-another-account",
         "templates/gateway.yaml",
-        "kind: ServiceAccount\nmetadata:\n  name: gateway",
+        "kind: ServiceAccount\nmetadata:\n  name: {{ $azure.serviceAccount.name }}",
         "kind: ServiceAccount\nmetadata:\n  name: tts",
         "only the gateway's service account carries a workload identity",
         AZURE,

@@ -21,7 +21,7 @@ spec:
     spec:
       {{- include "voice.podSecurity" . | nindent 6 }}
       {{- if $azure.enabled }}
-      serviceAccountName: gateway
+      serviceAccountName: {{ required "azureOpenAI.serviceAccount.name is required" $azure.serviceAccount.name }}
       {{- end }}
       {{- if eq .Values.network.egress "fqdn" }}
       {{- include "voice.fqdnDns" . | nindent 6 }}
@@ -78,14 +78,14 @@ spec:
   selector: {{- include "voice.selector" (dict "root" . "component" "gateway") | nindent 4 }}
   ports:
     - { name: http, port: 8080, targetPort: http }
-{{- if $azure.enabled }}
+{{- if and $azure.enabled $azure.serviceAccount.create }}
 ---
 # The gateway's workload identity (D45): Azure trusts tokens for this service account through the federated
 # credential on the gateway's managed identity (issuer = the cluster's OIDC issuer). No Kubernetes API token.
 apiVersion: v1
 kind: ServiceAccount
 metadata:
-  name: gateway
+  name: {{ $azure.serviceAccount.name }}
   labels: {{- include "voice.labels" . | nindent 4 }}
   annotations:
     azure.workload.identity/client-id: {{ $azure.clientId | quote }}

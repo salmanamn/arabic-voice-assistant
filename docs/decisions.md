@@ -401,3 +401,7 @@
 - The repository's own code is MIT (`LICENSE`). It contains no GPL source: Piper and PyAV are dependencies, installed at build time, never committed.
 - The `stt` and `tts` images are not published: they redistribute GPL software (Piper in `tts`; PyAV's bundled x264/x265 in `stt`, D23), and the project does not need public images. Deploys keep pushing CI's tested bytes to the stack's private ACR (D38).
 - MIT is GPL-compatible, so publishing them later stays possible: add the notices and a source offer, then move `stt tts` into `PUBLISH` in `ci.yml` and drop the push loop in `aks-deploy.sh`.
+
+## D62 — The gateway's service account can be a platform's (secure-ai-platform M7; updates D45)
+- `azureOpenAI.serviceAccount` (`create: true`, `name: gateway` by default): this repo's AKS stack is unchanged, the chart makes `gateway` and its Terraform federates `system:serviceaccount:voice:gateway`. A platform that makes and annotates its tenants' accounts itself sets `create: false` and its own name: secure-ai-platform (its D41, D47) federates `system:serviceaccount:voice:voice` and refuses a ServiceAccount in a tenant's release.
+- CI's policy step renders that case too (`create=false`, `name=voice`: no ServiceAccount, the gateway runs as `voice`); `test_infra_contract.py` keeps the chart's default equal to the Terraform's account, and `chart_must_fail.py`'s `identity-on-another-account` follows the templated name.

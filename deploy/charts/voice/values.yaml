@@ -69,6 +69,11 @@ azureOpenAI:
   reasoningEffort: "" # reasoning models (gpt-5.x): low
   maxTokens: 160 # for a reasoning model its hidden reasoning tokens count against this too
   clientId: "" # client id of the gateway's managed identity
+  # The gateway's service account (D62): this chart makes `gateway` (Project 4's own AKS stack federates it); a
+  # platform that makes and annotates its tenants' accounts itself (secure-ai-platform, `voice`) sets create: false.
+  serviceAccount:
+    create: true
+    name: gateway
 
 # Azure AI Speech instead of the stt/tts pods for the gateway (the optional comparison on AKS, D59). enabled: the
 # gateway gets the account's settings and may reach its two hosts by name (needs azureOpenAI: the same workload
