@@ -143,6 +143,7 @@
 - The pins age: a digest never changes, so fixes do not arrive by themselves. From M6, CI scans on a schedule and Dependabot proposes new digests.
 - Ollama's image is pinned but not scanned or gated here: it is not ours to rebuild.
 - First run (2026-11-16): all four images failed on the same two High findings in `zlib1g` `1:1.3.dfsg+really1.3.1-1+b1`, from the base image, fixed in Debian's security update `…-1+deb13u1`; nothing in our own layers was flagged. The base had not been rebuilt with it, so the runtime stage installs `zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1`. Remove that line when `scripts/pin_images.py` moves the base to a digest whose `dpkg-query -W zlib1g` already shows `+deb13u1` or later (check on every re-pin).
+- Second time (2026-12-02, secure-ai-platform M7 PR): all four images failed on one High finding in `libzstd1` `1.5.7+dfsg-1` (CVE-2026-124851), fixed in `1.5.7+dfsg-1+deb13u1`; the runtime stage installs that version too, under the same rule: drop it when a re-pinned base shows `dpkg-query -W libzstd1` at `+deb13u1` or later.
 - Results: `docs/evidence/m4-trivy-*.txt`; image ids: `docs/evidence/m4-images.md`.
 
 ## D23 — Registry: GitHub Container Registry for what CI builds; Azure Container Registry only as the cluster's copy
