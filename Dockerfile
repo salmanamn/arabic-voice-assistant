@@ -2,7 +2,7 @@
 # Build one with `docker build --target stt .`, or all four with `docker compose build`.
 #
 # Base images are pinned by digest; scripts/pin_images.py resolves and rewrites the two lines below.
-ARG PYTHON_IMAGE=python:3.13-slim-trixie@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90
+ARG PYTHON_IMAGE=python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 ARG UV_IMAGE=ghcr.io/astral-sh/uv:0.13.8@sha256:5cc1805e2426484abca4ad46ea783bab281fdb225fd82d8ce6d66a81254bac85
 
 FROM ${UV_IMAGE} AS uv
@@ -45,9 +45,14 @@ RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked --no-default-grou
 FROM ${PYTHON_IMAGE} AS runtime
 # No installer in a running service. /models is the mount point of the models volume; a new named volume takes
 # its owner from this directory, so the fetch job (uid 10001) can write to it.
-# zlib1g, libzstd1: Debian security fixes not yet in the base image (D22); remove once the base digest carries them.
+# libssl3t64, openssl, openssl-provider-legacy, libzstd1:
+# Debian security fixes not yet in the base image (D22); remove once the base digest carries them.
 RUN apt-get update \
-    && apt-get install --yes --no-install-recommends --only-upgrade "zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1" "libzstd1=1.5.7+dfsg-1+deb13u1" \
+    && apt-get install --yes --no-install-recommends --only-upgrade \
+        "libssl3t64=3.5.10-1~deb13u1" \
+        "openssl=3.5.10-1~deb13u1" \
+        "openssl-provider-legacy=3.5.10-1~deb13u1" \
+        "libzstd1=1.5.7+dfsg-1+deb13u1" \
     && rm -rf /var/lib/apt/lists/* \
     && python -m pip uninstall --yes --quiet --root-user-action=ignore pip \
     && install -d -o 10001 -g 10001 /models
