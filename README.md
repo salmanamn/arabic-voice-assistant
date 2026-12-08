@@ -4,7 +4,7 @@ A push-to-talk voice assistant that listens and answers in Arabic, built from op
 
 Why: a portfolio project for speech AI on Kubernetes. It shows what a CPU-only Arabic voice turn costs in time on a laptop and on one cloud node, and how to run it on AKS without a single key: Entra ID everywhere, egress allowed by host name, images by digest, and policy gates that a known-bad change must fail.
 
-**Status: done (M1–M9).** Measured on minikube (M5) and on AKS (M8); the Azure stack exists only during a session and was destroyed the same evening. Design choices: [docs/decisions.md](docs/decisions.md), one line each in [docs/decisions-index.md](docs/decisions-index.md).
+**Status: done (M1–M9).** Measured on minikube (M5) and on AKS (M8); the Azure stack exists only during a session and was destroyed the same evening. Design choices: [docs/decisions.md](docs/decisions.md), one line each in [docs/decisions-index.md](docs/decisions-index.md). The story in one page: [docs/case-study.md](docs/case-study.md).
 
 ## Architecture
 
