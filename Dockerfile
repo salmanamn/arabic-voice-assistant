@@ -45,7 +45,7 @@ RUN --mount=type=cache,target=/root/.cache/uv uv sync --locked --no-default-grou
 FROM ${PYTHON_IMAGE} AS runtime
 # No installer in a running service. /models is the mount point of the models volume; a new named volume takes
 # its owner from this directory, so the fetch job (uid 10001) can write to it.
-# libssl3t64, openssl, openssl-provider-legacy, libzstd1:
+# libssl3t64, openssl, openssl-provider-legacy, libzstd1, libc6, libc-bin, passwd, login.defs:
 # Debian security fixes not yet in the base image (D22); remove once the base digest carries them.
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends --only-upgrade \
@@ -53,6 +53,10 @@ RUN apt-get update \
         "openssl=3.5.10-1~deb13u1" \
         "openssl-provider-legacy=3.5.10-1~deb13u1" \
         "libzstd1=1.5.7+dfsg-1+deb13u1" \
+        "libc6=2.41-12+deb13u6" \
+        "libc-bin=2.41-12+deb13u6" \
+        "passwd=1:4.17.5-0+deb13u1" \
+        "login.defs=1:4.17.5-0+deb13u1" \
     && rm -rf /var/lib/apt/lists/* \
     && python -m pip uninstall --yes --quiet --root-user-action=ignore pip \
     && install -d -o 10001 -g 10001 /models
