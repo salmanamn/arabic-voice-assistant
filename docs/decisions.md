@@ -407,3 +407,7 @@
 ## D62 — The gateway's service account can be a platform's (secure-ai-platform M7; updates D45)
 - `azureOpenAI.serviceAccount` (`create: true`, `name: gateway` by default): this repo's AKS stack is unchanged, the chart makes `gateway` and its Terraform federates `system:serviceaccount:voice:gateway`. A platform that makes and annotates its tenants' accounts itself sets `create: false` and its own name: secure-ai-platform (its D41, D47) federates `system:serviceaccount:voice:voice` and refuses a ServiceAccount in a tenant's release.
 - CI's policy step renders that case too (`create=false`, `name=voice`: no ServiceAccount, the gateway runs as `voice`); `test_infra_contract.py` keeps the chart's default equal to the Terraform's account, and `chart_must_fail.py`'s `identity-on-another-account` follows the templated name.
+
+## D63 — Maintenance ended
+
+- The project is finished and no longer maintained. The weekly CI schedule (D36) and Dependabot are removed; CI still runs on pull requests, pushes to `main` and by hand.

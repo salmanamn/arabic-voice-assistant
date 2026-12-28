@@ -137,7 +137,7 @@ Prerequisites (once): Project 1's bootstrap holds the federated credentials for 
 
 ## CI and gates
 
-`.github/workflows/ci.yml` runs on every pull request and push to `main`, and weekly. `main` is protected: a pull request with these 8 checks green, admins included, linear history.
+`.github/workflows/ci.yml` runs on every pull request and push to `main`. `main` is protected: a pull request with these 8 checks green, admins included, linear history.
 
 | Check | What it proves |
 |---|---|
@@ -150,7 +150,7 @@ Prerequisites (once): Project 1's bootstrap holds the federated credentials for 
 | `iac-static` | `terraform fmt` and `validate` for both envs, Checkov 3.4.3, 32 Conftest policy tests |
 | `iac-plan` | the full-stack plan against the floci-az emulator (19 resources with the optional Speech account), Conftest (28 rules), 29 known-bad plans that must be denied |
 
-On `main`, `publish` pushes `ghcr.io/salmanamn/voice-gateway` and `voice-models`; the weekly run rescans `main` and reports base-image tags that moved. `deploy.yml` plans `envs/azure` on every PR that touches infra or the chart, and runs Conftest on that exact plan again before any apply. Locally: `uv run python scripts/tests_must_fail.py`, `python3 scripts/chart_must_fail.py` (Helm and Conftest: `./scripts/ci-tools.sh helm conftest`), `./scripts/iac.sh static | gate`.
+On `main`, `publish` pushes `ghcr.io/salmanamn/voice-gateway` and `voice-models`. `deploy.yml` plans `envs/azure` on every PR that touches infra or the chart, and runs Conftest on that exact plan again before any apply. Locally: `uv run python scripts/tests_must_fail.py`, `python3 scripts/chart_must_fail.py` (Helm and Conftest: `./scripts/ci-tools.sh helm conftest`), `./scripts/iac.sh static | gate`.
 
 ## Security model
 
