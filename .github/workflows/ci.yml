@@ -5,8 +5,6 @@ on:
     branches: [main]
   push:
     branches: [main]
-  schedule:
-    - cron: "37 2 * * 1" # Mondays: rebuild and scan main, and look for moved base-image tags (D36)
   workflow_dispatch:
 
 permissions:
